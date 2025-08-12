@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy · Hebcal Zmanim Extension</title>
+  <style>
+    :root { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    body { margin: 0; padding: 24px; color: #111; line-height: 1.6; }
+    main { max-width: 820px; margin: 0 auto; }
+    h1 { margin-top: 0; }
+    code { background: #f6f8fa; padding: 2px 6px; border-radius: 6px; }
+    .muted { opacity: .7; font-size: .9em; }
+    a { color: #0366d6; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer { margin-top: 32px; border-top: 1px solid #eee; padding-top: 12px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Privacy Policy</h1>
+  <p class="muted">Last updated: August 12, 2025</p>
+
+  <p>
+    This Chrome extension (“Hebcal Zmanim”) displays daily zmanim by requesting public data
+    from <a href="https://www.hebcal.com/home/developer-apis" target="_blank" rel="noopener">Hebcal’s API</a>.
+  </p>
+
+  <h2>What data we store</h2>
+  <p>
+    The extension stores your preferences locally using <code>chrome.storage.sync</code>:
+  </p>
+  <ul>
+    <li>ZIP code (as a fallback if geolocation is disabled or unavailable)</li>
+    <li>Candle-lighting offset (in minutes)</li>
+    <li>Zman method selection (MGA or GRA)</li>
+    <li>Tzeit method selection</li>
+    <li>Whether to use geolocation</li>
+  </ul>
+  <p>No account, unique identifier, or profile is created by the extension.</p>
+
+  <h2>Geolocation</h2>
+  <p>
+    If you enable geolocation in the options, the extension will read your device location
+    <em>within the popup only</em> to request times for your coordinates. Location is not
+    transmitted anywhere other than the request to Hebcal and is not retained by the extension.
+  </p>
+
+  <h2>Network requests</h2>
+  <p>
+    The extension makes read-only requests to <code>https://www.hebcal.com/zmanim</code>,
+    passing either ZIP or latitude/longitude along with the candle-lighting offset. As with any
+    web request, your IP address is visible to the destination server. The extension does not
+    add any personal data to these requests.
+  </p>
+
+  <h2>Third parties</h2>
+  <p>
+    We do not use analytics or advertising SDKs. The only third party contacted is Hebcal to
+    obtain zmanim data.
+  </p>
+
+  <h2>Children’s privacy</h2>
+  <p>
+    This extension is not directed to children under 13 and does not knowingly collect personal
+    information from anyone.
+  </p>
+
+  <h2>Changes</h2>
+  <p>
+    We may update this policy from time to time. Changes will be posted on this page with the updated date.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    Questions? Open an issue on the GitHub repository or email: <a href="mailto:replace-me@example.com">replace-me@example.com</a>.
+  </p>
+
+  <footer class="muted">
+    <p>© 2025 Hebcal Zmanim Extension</p>
+  </footer>
+</main>
+</body>
+</html>
