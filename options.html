@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Hebcal Zmanim – Options</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    body { margin: 24px; color: #111; max-width: 680px; }
+    h1 { margin-top: 0; }
+    label { display:block; margin: 10px 0 4px; font-weight: 600; }
+    input[type="text"], input[type="number"], select {
+      width: 280px; padding: 8px; border: 1px solid #ddd; border-radius: 8px;
+    }
+    .row { margin-bottom: 14px; }
+    fieldset { border: 1px solid #eee; border-radius: 10px; padding: 10px 12px; }
+    legend { font-weight: 700; }
+    .actions { margin-top: 16px; display:flex; gap: 8px; align-items:center; }
+    button {
+      border: 1px solid #ddd; background: #f8f8f8; padding: 8px 12px; border-radius: 8px;
+      cursor: pointer; font-size: 14px;
+    }
+    button:hover { background: #f0f0f0; }
+    #status { margin-top: 10px; font-size: 12px; opacity: .8; }
+    .hint { font-size: 12px; opacity: .75; }
+  </style>
+</head>
+<body>
+  <h1>Hebcal Zmanim – Options</h1>
+
+  <div class="row">
+    <label for="zip">ZIP code (fallback if geolocation is off/unavailable)</label>
+    <input id="zip" type="text" inputmode="numeric" placeholder="e.g., 10033" />
+  </div>
+
+  <div class="row">
+    <label for="candleOffset">Candle-lighting offset (minutes before sunset)</label>
+    <input id="candleOffset" type="number" min="0" step="1" placeholder="18" />
+    <div class="hint">Used to request candle-lighting data from the API where supported.</div>
+  </div>
+
+  <fieldset class="row">
+    <legend>Zman Calculations</legend>
+    <div class="row">
+      <label for="zmanMethod">Method for Shma/Tefilah</label>
+      <select id="zmanMethod">
+        <option value="MGA">MGA (Magen Avraham)</option>
+        <option value="GRA">GRA (Vilna Gaon)</option>
+      </select>
+    </div>
+    <div class="row">
+      <label for="tzeitMethod">Tzeit method</label>
+      <select id="tzeitMethod">
+        <option value="tzeit72min">72 minutes</option>
+        <option value="tzeit50min">50 minutes</option>
+        <option value="tzeit42min">42 minutes</option>
+        <option value="tzeit">Sun ≥ 8.5° below horizon (if available)</option>
+      </select>
+    </div>
+  </fieldset>
+
+  <fieldset class="row">
+    <legend>Location</legend>
+    <div class="row">
+      <label>
+        <input id="useGeolocation" type="checkbox" />
+        Use my device location (geolocation) when available
+      </label>
+      <div class="hint">If permission is denied or fails, the extension will fall back to your ZIP.</div>
+    </div>
+  </fieldset>
+
+  <div class="actions">
+    <button id="save">Save</button>
+    <span id="status"></span>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
